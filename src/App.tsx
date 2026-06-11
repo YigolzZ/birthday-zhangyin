@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { useState, useRef, useMemo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, PerspectiveCamera } from '@react-three/drei';
 import * as THREE from 'three';
@@ -176,9 +176,9 @@ function BirthdayCake() {
         <meshStandardMaterial color="#ffccd5" roughness={0.3} /> {/* 浅粉色奶油 */}
       </mesh>
 
-      {/* 顶层巧克力淋酱纹路 (使用多边形环模拟) */}
-      <mesh position={[0, 0.91, 0]} receiveShadow>
-        <torusGeometry args={[1.4, 0.04, 12, 48]} rotation={[Math.PI / 2, 0, 0]} />
+      {/* 顶层巧克力淋酱纹路 (修复 rotation 位置) */}
+      <mesh position={[0, 0.91, 0]} receiveShadow rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[1.4, 0.04, 12, 48]} />
         <meshStandardMaterial color="#4a2c11" roughness={0.2} /> {/* 丝滑巧克力 */}
       </mesh>
 
